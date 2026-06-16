@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  nombre       String
+  creadoEn     DateTime @default(now())
+
+  columnas Columna[]
+  tareas   Tarea[]
+}
+
+model Columna {
+  id        String @id @default(cuid())
+  usuarioId String
+  titulo    String
+  orden     Int
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  tareas  Tarea[]
+
+  @@index([usuarioId])
+}
+
+model Tarea {
+  id          String    @id @default(cuid())
+  columnaId   String
+  usuarioId   String
+  titulo      String
+  descripcion String?
+  prioridad   String?
+  vence       DateTime?
+  orden       Int
+  creadaEn    DateTime  @default(now())
+
+  columna Columna @relation(fields: [columnaId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([columnaId])
+  @@index([usuarioId])
+}
