@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { editarTarea, borrarTarea } from "@/lib/acciones-tareas";
 
 // Estilo compartido de los campos del editor (DRY).
@@ -27,6 +27,47 @@ export default function EditorTarea({ tarea, alCerrar }) {
     return () => document.removeEventListener("keydown", alEscape);
   }, [alCerrar]);
 
+  // Focus-trap (accesibilidad): atrapa el foco dentro del panel mientras está
+  // abierto y lo devuelve a quien lo abrió al cerrar.
+  const panelRef = useRef(null);
+  useEffect(() => {
+    const panel = panelRef.current;
+    // Quién tenía el foco antes de abrir (la tarjeta), para devolvérselo luego.
+    const previo = document.activeElement;
+
+    // Lista actual de elementos enfocables dentro del panel.
+    const enfocables = () =>
+      panel.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+
+    // 1) Al abrir: foco al primer campo.
+    enfocables()[0]?.focus();
+
+    // 2) Atrapar Tab / Shift+Tab para que el foco circule dentro del panel.
+    function alTab(e) {
+      if (e.key !== "Tab") return;
+      const lista = enfocables();
+      if (lista.length === 0) return;
+      const primero = lista[0];
+      const ultimo = lista[lista.length - 1];
+      if (e.shiftKey && document.activeElement === primero) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primero.focus();
+      }
+    }
+    panel.addEventListener("keydown", alTab);
+
+    // 3) Al cerrar: quitar el listener y devolver el foco a la tarjeta.
+    return () => {
+      panel.removeEventListener("keydown", alTab);
+      previo?.focus?.();
+    };
+  }, []);
+
   // La fecha del input type="date" necesita formato AAAA-MM-DD.
   const valorFecha = tarea.vence
     ? new Date(tarea.vence).toISOString().slice(0, 10)
@@ -43,11 +84,15 @@ export default function EditorTarea({ tarea, alCerrar }) {
       <button
         type="button"
         aria-label="Cerrar editor"
+        tabIndex={-1}
         onClick={alCerrar}
         className="absolute inset-0 bg-black/60"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-linea bg-superficie p-6">
+      <div
+        ref={panelRef}
+        className="relative z-10 w-full max-w-md rounded-2xl border border-linea bg-superficie p-6"
+      >
         <h2 id="titulo-editor" className="text-lg font-semibold text-tinta">
           Editar tarea
         </h2>
