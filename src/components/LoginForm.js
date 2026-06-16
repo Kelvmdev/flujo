@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { iniciarSesion } from "@/lib/acciones-auth";
 import Campo from "@/components/Campo";
+import PasswordCampo from "@/components/PasswordCampo";
 
 export default function LoginForm() {
   const [estado, accion, pendiente] = useActionState(iniciarSesion, undefined);
@@ -37,10 +38,9 @@ export default function LoginForm() {
         placeholder="tucorreo@ejemplo.com"
         required
       />
-      <Campo
+      <PasswordCampo
         id="password"
         name="password"
-        type="password"
         etiqueta="Contraseña"
         autoComplete="current-password"
         placeholder="Tu contraseña"

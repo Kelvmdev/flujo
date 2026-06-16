@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { registrar } from "@/lib/acciones-auth";
 import Campo from "@/components/Campo";
+import PasswordCampo from "@/components/PasswordCampo";
 
 export default function RegistroForm() {
   // useActionState conecta el form con la Server Action: `estado` recibe lo que
@@ -52,10 +53,9 @@ export default function RegistroForm() {
         error={estado?.errores?.email}
         required
       />
-      <Campo
+      <PasswordCampo
         id="password"
         name="password"
-        type="password"
         etiqueta="Contraseña"
         autoComplete="new-password"
         placeholder="Mínimo 8 caracteres"
