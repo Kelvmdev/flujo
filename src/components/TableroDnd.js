@@ -1,0 +1,122 @@
+"use client";
+
+import { useState } from "react";
+import {
+  DndContext,
+  closestCorners,
+  PointerSensor,
+  KeyboardSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import Columna from "@/components/Columna";
+import { moverTarea } from "@/lib/acciones-tareas";
+
+// Busca en qué columna está una tarea (por su id).
+function columnaDeTarea(columnas, tareaId) {
+  return columnas.find((c) => c.tareas.some((t) => t.id === tareaId));
+}
+
+// Envoltorio CLIENTE del tablero: aquí vive el drag & drop.
+export default function TableroDnd({ columnas }) {
+  // Copia local editable: el movimiento se ve aquí al instante ("optimista")
+  // y el server confirma luego con revalidatePath.
+  const [columnasLocal, setColumnasLocal] = useState(columnas);
+
+  // Cuando el server manda datos nuevos (tras revalidar), llega un array con
+  // OTRA referencia. Patrón oficial de React: comparar con el valor previo
+  // durante el render y resetear la copia (sin useEffect → sin renders en cascada).
+  const [columnasPrevias, setColumnasPrevias] = useState(columnas);
+  if (columnas !== columnasPrevias) {
+    setColumnasPrevias(columnas);
+    setColumnasLocal(columnas);
+  }
+
+  // Sensores: puntero (ratón/touch) + teclado (la accesibilidad de P7).
+  const sensores = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  function alSoltar(evento) {
+    const { active, over } = evento;
+    if (!over) return; // soltó fuera del tablero: nada
+    const tareaId = active.id;
+    const overId = over.id;
+    if (tareaId === overId) return; // soltó en su propio sitio: nada
+
+    const origen = columnaDeTarea(columnasLocal, tareaId);
+    if (!origen) return;
+
+    // ¿over es una COLUMNA (vacía o área) o una TARJETA?
+    const overEsColumna = columnasLocal.some((c) => c.id === overId);
+    const destino = overEsColumna
+      ? columnasLocal.find((c) => c.id === overId)
+      : columnaDeTarea(columnasLocal, overId);
+    if (!destino) return;
+
+    const previo = columnasLocal; // por si hay que revertir
+    let nuevas;
+
+    if (origen.id === destino.id) {
+      // CASO 1: reordenar DENTRO de la misma columna.
+      const viejo = origen.tareas.findIndex((t) => t.id === tareaId);
+      const nuevo = overEsColumna
+        ? origen.tareas.length - 1 // soltó en el área vacía: al final
+        : origen.tareas.findIndex((t) => t.id === overId);
+      if (viejo === nuevo) return; // mismo sitio
+      const reordenadas = arrayMove(origen.tareas, viejo, nuevo);
+      nuevas = columnasLocal.map((c) =>
+        c.id === origen.id ? { ...c, tareas: reordenadas } : c
+      );
+    } else {
+      // CASO 2: mover a OTRA columna (incluida una vacía).
+      const tarea = origen.tareas.find((t) => t.id === tareaId);
+      const movida = { ...tarea, columnaId: destino.id };
+      // dónde insertar: sobre una tarjeta → su posición; sobre la columna → al final
+      const idx = overEsColumna
+        ? destino.tareas.length
+        : destino.tareas.findIndex((t) => t.id === overId);
+      const destinoTareas = [
+        ...destino.tareas.slice(0, idx),
+        movida,
+        ...destino.tareas.slice(idx),
+      ];
+      nuevas = columnasLocal.map((c) => {
+        if (c.id === origen.id)
+          return { ...c, tareas: c.tareas.filter((t) => t.id !== tareaId) };
+        if (c.id === destino.id) return { ...c, tareas: destinoTareas };
+        return c;
+      });
+    }
+
+    // 1) Movimiento optimista: pinta ya el nuevo orden.
+    setColumnasLocal(nuevas);
+
+    // 2) Persiste: la lista final de ids de la columna destino.
+    const destinoFinal = nuevas.find((c) => c.id === destino.id);
+    const ordenIds = destinoFinal.tareas.map((t) => t.id);
+    moverTarea({ columnaDestinoId: destino.id, ordenIds }).then((res) => {
+      // Si el server falló, revierte a lo que había.
+      if (res?.error) setColumnasLocal(previo);
+    });
+  }
+
+  return (
+    <DndContext
+      sensors={sensores}
+      collisionDetection={closestCorners}
+      onDragEnd={alSoltar}
+    >
+      {/* Móvil (320px): scroll horizontal. sm+: 3 columnas en una fila. */}
+      <div className="flex flex-1 gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-3 sm:overflow-visible">
+        {columnasLocal.map((columna) => (
+          <Columna key={columna.id} columna={columna} />
+        ))}
+      </div>
+    </DndContext>
+  );
+}

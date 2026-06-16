@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { obtenerUsuario } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import Columna from "@/components/Columna";
+import TableroDnd from "@/components/TableroDnd";
 
 export const metadata = { title: "Tablero — Flujo" };
 
@@ -27,13 +27,9 @@ export default async function PaginaTablero() {
         <p className="mt-1 text-sm text-tinta-suave">Este es tu tablero.</p>
       </header>
 
-      {/* Móvil (320px): scroll horizontal, cada columna con ancho fijo.
-          sm+: las 3 columnas en una fila (grid de 3). */}
-      <div className="flex flex-1 gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-3 sm:overflow-visible">
-        {columnas.map((columna) => (
-          <Columna key={columna.id} columna={columna} />
-        ))}
-      </div>
+      {/* La cuadrícula y el drag & drop viven en el envoltorio cliente.
+          page.js sigue siendo Server Component: solo lee la BD y entrega datos. */}
+      <TableroDnd columnas={columnas} />
     </section>
   );
 }
