@@ -1,7 +1,12 @@
-// Tarjeta de una tarea: título y, si existen, prioridad y fecha de vencimiento.
+"use client";
 
-// Colores por prioridad. Escribimos las clases COMPLETAS (no las armamos con
-// concatenación) para que Tailwind las detecte al escanear el archivo.
+import { useState } from "react";
+import EditorTarea from "@/components/EditorTarea";
+
+// Tarjeta de una tarea: título y, si existen, prioridad y fecha. Al hacer clic,
+// abre el editor (modal). El click necesita estado → es un componente cliente.
+
+// Colores por prioridad. Clases COMPLETAS para que Tailwind las detecte.
 const COLORES_PRIORIDAD = {
   alta: "border-peligro/40 text-peligro",
   media: "border-acento/40 text-acento",
@@ -16,32 +21,44 @@ function formatearFecha(fecha) {
 }
 
 export default function TarjetaTarea({ tarea }) {
+  const [abierto, setAbierto] = useState(false);
+
   const clasePrioridad =
     COLORES_PRIORIDAD[tarea.prioridad?.toLowerCase()] ??
     "border-linea text-tinta-suave";
 
   return (
-    <article className="rounded-lg border border-linea bg-superficie-2 p-3">
-      <h3 className="text-sm font-medium text-tinta">{tarea.titulo}</h3>
+    <>
+      <button
+        type="button"
+        onClick={() => setAbierto(true)}
+        className="w-full rounded-lg border border-linea bg-superficie-2 p-3 text-left transition hover:border-acento/50"
+      >
+        <h3 className="text-sm font-medium text-tinta">{tarea.titulo}</h3>
 
-      {(tarea.prioridad || tarea.vence) && (
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {tarea.prioridad && (
-            <span
-              className={`rounded-full border px-2 py-0.5 text-xs capitalize ${clasePrioridad}`}
-            >
-              {tarea.prioridad}
-            </span>
-          )}
-          {tarea.vence && (
-            <span className="inline-flex items-center gap-1 text-xs text-tinta-suave">
-              <IconoCalendario />
-              {formatearFecha(tarea.vence)}
-            </span>
-          )}
-        </div>
+        {(tarea.prioridad || tarea.vence) && (
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            {tarea.prioridad && (
+              <span
+                className={`rounded-full border px-2 py-0.5 text-xs capitalize ${clasePrioridad}`}
+              >
+                {tarea.prioridad}
+              </span>
+            )}
+            {tarea.vence && (
+              <span className="inline-flex items-center gap-1 text-xs text-tinta-suave">
+                <IconoCalendario />
+                {formatearFecha(tarea.vence)}
+              </span>
+            )}
+          </div>
+        )}
+      </button>
+
+      {abierto && (
+        <EditorTarea tarea={tarea} alCerrar={() => setAbierto(false)} />
       )}
-    </article>
+    </>
   );
 }
 
