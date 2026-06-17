@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Flujo — Tu trabajo, en movimiento
 
-## Getting Started
+Gestor de tareas **Kanban** con autenticación y base de datos real. Cada usuario
+inicia sesión, crea tareas y las arrastra entre columnas (Por hacer → En progreso
+→ Hecho); todo queda guardado y privado para su cuenta.
 
-First, run the development server:
+🔗 **Demo en vivo:** https://flujo-gules.vercel.app
+
+## Características
+
+- **Tablero Kanban** con 3 columnas por usuario.
+- **Drag & drop accesible** (ratón, touch y **teclado**), con persistencia del orden.
+- **Multiusuario seguro:** cada Server Action filtra por `usuarioId`; nadie ve ni
+  toca tareas de otra cuenta.
+- **Autenticación propia:** registro/login con contraseña hasheada (bcrypt) y
+  sesión en cookie firmada con HMAC (sin librerías de auth).
+- **Accesibilidad:** foco visible, contraste AA, focus-trap en el modal, respeto a
+  `prefers-reduced-motion`, y anuncios del arrastre en español.
+- **SEO técnico:** metadata por página, Open Graph, sitemap y robots.
+- Tema oscuro "Azul medianoche", responsive de 320px a 4K.
+
+## Stack
+
+- **Next.js 16** (App Router, Server Actions) + **JavaScript**
+- **Tailwind CSS v4**
+- **Prisma 7** con driver adapter (`@prisma/adapter-pg`) sobre **Neon** (PostgreSQL)
+- **@dnd-kit** para el drag & drop
+
+## Correr en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Crea estos archivos (no se versionan) con tus propios valores:
 
-## Learn More
+- `.env` → `DATABASE_URL` (Neon, pooled) y `DIRECT_URL` (conexión directa, para migraciones).
+- `.env.local` → `SESSION_SECRET` (clave para firmar la cookie de sesión).
+- Opcional: `NEXT_PUBLIC_SITE_URL` con el dominio público (para URLs absolutas de OG/sitemap).
 
-To learn more about Next.js, take a look at the following resources:
+Luego aplica el esquema de la base de datos:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx prisma migrate dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> El cliente de Prisma se genera solo en `postinstall` (`prisma generate`).
