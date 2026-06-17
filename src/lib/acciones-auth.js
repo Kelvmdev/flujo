@@ -25,7 +25,9 @@ export async function registrar(estadoPrevio, formData) {
 
   const errores = {};
   if (nombre.length < 2) errores.nombre = "Escribe tu nombre (mínimo 2 caracteres).";
+  else if (nombre.length > 100) errores.nombre = "El nombre es demasiado largo (máximo 100).";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errores.email = "Email no válido.";
+  else if (email.length > 254) errores.email = "El email es demasiado largo.";
   if (password.length < 8) errores.password = "Mínimo 8 caracteres.";
   if (Object.keys(errores).length > 0) return { errores };
 
