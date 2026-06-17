@@ -18,6 +18,33 @@ function columnaDeTarea(columnas, tareaId) {
   return columnas.find((c) => c.tareas.some((t) => t.id === tareaId));
 }
 
+// Accesibilidad del drag: instrucciones y anuncios en español que lee el lector
+// de pantalla (por defecto @dnd-kit los trae en inglés).
+const INSTRUCCIONES_LECTOR = {
+  draggable:
+    "Para mover una tarea: pulsa Espacio o Enter para levantarla, usa las " +
+    "flechas para moverla, y pulsa Espacio o Enter para soltarla. Pulsa Escape para cancelar.",
+};
+
+const ANUNCIOS = {
+  onDragStart() {
+    return "Has levantado una tarea.";
+  },
+  onDragOver({ over }) {
+    return over
+      ? "La tarea está sobre una zona donde soltar."
+      : "La tarea ya no está sobre una zona donde soltar.";
+  },
+  onDragEnd({ over }) {
+    return over
+      ? "Has soltado la tarea en su nueva posición."
+      : "Has soltado la tarea fuera; vuelve a su posición original.";
+  },
+  onDragCancel() {
+    return "Movimiento cancelado; la tarea vuelve a su posición.";
+  },
+};
+
 // Envoltorio CLIENTE del tablero: aquí vive el drag & drop.
 export default function TableroDnd({ columnas }) {
   // Copia local editable: el movimiento se ve aquí al instante ("optimista")
@@ -110,6 +137,10 @@ export default function TableroDnd({ columnas }) {
       sensors={sensores}
       collisionDetection={closestCorners}
       onDragEnd={alSoltar}
+      accessibility={{
+        announcements: ANUNCIOS,
+        screenReaderInstructions: INSTRUCCIONES_LECTOR,
+      }}
     >
       {/* Móvil (320px): columnas APILADAS en vertical (la PÁGINA hace scroll abajo).
           sm+: grid de 3 lado a lado que rellena el alto disponible. */}

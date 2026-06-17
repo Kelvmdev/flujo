@@ -10,7 +10,7 @@ import EditorTarea from "@/components/EditorTarea";
 
 // Colores por prioridad. Clases COMPLETAS para que Tailwind las detecte.
 const COLORES_PRIORIDAD = {
-  alta: "border-peligro/40 text-peligro",
+  alta: "border-peligro/40 text-peligro-claro",
   media: "border-acento/40 text-acento",
   baja: "border-linea text-tinta-suave",
 };

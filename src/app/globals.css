@@ -13,6 +13,9 @@
   --color-acento-suave: #1c3a38;
   --color-exito: #34d399;
   --color-peligro: #e24b4a;
+  /* Rojo más claro SOLO para texto pequeño: cumple contraste AA (~4.5:1) sobre
+     las superficies oscuras, donde el --color-peligro normal se queda corto. */
+  --color-peligro-claro: #f87171;
 }
 
 /* La fuente Inter (cargada en layout.js) queda como la sans por defecto. */

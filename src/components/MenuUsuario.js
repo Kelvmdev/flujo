@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cerrarSesion } from "@/lib/acciones-auth";
+import { FOCO } from "@/lib/estilos";
 
 // Menú desplegable del usuario en el Navbar: avatar con inicial + email + cerrar sesión.
 export default function MenuUsuario({ usuario }) {
@@ -35,7 +36,7 @@ export default function MenuUsuario({ usuario }) {
         onClick={() => setAbierto((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={abierto}
-        className="flex items-center gap-2 rounded-lg border border-linea bg-superficie-2 px-2.5 py-1.5 text-sm text-tinta transition hover:border-acento/50"
+        className={`flex items-center gap-2 rounded-lg border border-linea bg-superficie-2 px-2.5 py-1.5 text-sm text-tinta transition hover:border-acento/50 ${FOCO}`}
       >
         <span
           aria-hidden="true"
@@ -58,7 +59,7 @@ export default function MenuUsuario({ usuario }) {
             <button
               type="submit"
               role="menuitem"
-              className="w-full px-3 py-2 text-left text-sm text-tinta transition hover:bg-superficie-2"
+              className={`w-full px-3 py-2 text-left text-sm text-tinta transition hover:bg-superficie-2 ${FOCO}`}
             >
               Cerrar sesión
             </button>

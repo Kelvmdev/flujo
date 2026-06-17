@@ -14,7 +14,7 @@ export default function Campo({ etiqueta, error, id, ...props }) {
         {...props}
       />
       {error && (
-        <p id={`${id}-error`} className="text-sm text-peligro">
+        <p id={`${id}-error`} className="text-sm text-peligro-claro">
           {error}
         </p>
       )}

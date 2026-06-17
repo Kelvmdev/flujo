@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { crearTarea } from "@/lib/acciones-tareas";
+import { FOCO } from "@/lib/estilos";
 
 // Formulario rápido al pie de cada columna: input título + "+ Agregar".
 export default function FormularioNuevaTarea({ columnaId }) {
@@ -28,13 +29,13 @@ export default function FormularioNuevaTarea({ columnaId }) {
         <button
           type="submit"
           disabled={pendiente}
-          className="shrink-0 rounded-lg bg-acento px-3 py-2.5 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60"
+          className={`shrink-0 rounded-lg bg-acento px-3 py-2.5 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO}`}
         >
           + Agregar
         </button>
       </div>
       {estado?.error && (
-        <p role="alert" className="text-xs text-peligro">
+        <p role="alert" className="text-xs text-peligro-claro">
           {estado.error}
         </p>
       )}

@@ -29,14 +29,14 @@ export default function PasswordCampo({ etiqueta, error, id, ...props }) {
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"}
           aria-pressed={visible}
-          className="absolute inset-y-0 right-0 flex items-center px-3 text-tinta-suave outline-none transition hover:text-tinta focus-visible:text-acento"
+          className="absolute inset-y-0 right-0 flex items-center rounded px-3 text-tinta-suave transition hover:text-tinta focus-visible:text-acento focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento"
         >
           {visible ? <IconoOjoTachado /> : <IconoOjo />}
         </button>
       </div>
 
       {error && (
-        <p id={`${id}-error`} className="text-sm text-peligro">
+        <p id={`${id}-error`} className="text-sm text-peligro-claro">
           {error}
         </p>
       )}

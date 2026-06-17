@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { editarTarea, borrarTarea } from "@/lib/acciones-tareas";
+import { FOCO } from "@/lib/estilos";
 
 // Estilo compartido de los campos del editor (DRY).
 const CLASE_CAMPO =
@@ -162,7 +163,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
           </div>
 
           {estadoEditar?.error && (
-            <p role="alert" className="text-sm text-peligro">
+            <p role="alert" className="text-sm text-peligro-claro">
               {estadoEditar.error}
             </p>
           )}
@@ -171,7 +172,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
             <button
               type="button"
               onClick={() => setConfirmando(true)}
-              className="rounded-lg border border-peligro/40 px-3 py-2 text-sm font-medium text-peligro transition hover:bg-peligro/10"
+              className={`rounded-lg border border-peligro/40 px-3 py-2 text-sm font-medium text-peligro-claro transition hover:bg-peligro/10 ${FOCO}`}
             >
               Borrar
             </button>
@@ -179,14 +180,14 @@ export default function EditorTarea({ tarea, alCerrar }) {
               <button
                 type="button"
                 onClick={alCerrar}
-                className="rounded-lg border border-linea px-3 py-2 text-sm font-medium text-tinta transition hover:bg-superficie-2"
+                className={`rounded-lg border border-linea px-3 py-2 text-sm font-medium text-tinta transition hover:bg-superficie-2 ${FOCO}`}
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={editando}
-                className="rounded-lg bg-acento px-4 py-2 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60"
+                className={`rounded-lg bg-acento px-4 py-2 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO}`}
               >
                 {editando ? "Guardando…" : "Guardar"}
               </button>
@@ -201,7 +202,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
               ¿Seguro que quieres borrar esta tarea? No se puede deshacer.
             </p>
             {estadoBorrar?.error && (
-              <p role="alert" className="mt-1 text-sm text-peligro">
+              <p role="alert" className="mt-1 text-sm text-peligro-claro">
                 {estadoBorrar.error}
               </p>
             )}
@@ -209,7 +210,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
               <button
                 type="button"
                 onClick={() => setConfirmando(false)}
-                className="rounded-lg border border-linea px-3 py-1.5 text-sm text-tinta transition hover:bg-superficie-2"
+                className={`rounded-lg border border-linea px-3 py-1.5 text-sm text-tinta transition hover:bg-superficie-2 ${FOCO}`}
               >
                 Cancelar
               </button>
@@ -218,7 +219,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
                 <button
                   type="submit"
                   disabled={borrando}
-                  className="rounded-lg bg-peligro px-3 py-1.5 text-sm font-medium text-tinta transition hover:opacity-90 disabled:opacity-60"
+                  className={`rounded-lg bg-peligro px-3 py-1.5 text-sm font-medium text-tinta transition hover:opacity-90 disabled:opacity-60 ${FOCO}`}
                 >
                   {borrando ? "Borrando…" : "Sí, borrar"}
                 </button>
