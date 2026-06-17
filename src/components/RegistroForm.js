@@ -15,7 +15,7 @@ export default function RegistroForm() {
     <form
       action={accion}
       noValidate
-      className="flex w-full max-w-sm flex-col gap-5 rounded-2xl border border-linea bg-superficie p-6 sm:p-8"
+      className="flex w-full max-w-sm flex-col gap-5 rounded-2xl border border-linea bg-superficie p-5 sm:p-8"
     >
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-semibold text-tinta">Crea tu cuenta</h1>

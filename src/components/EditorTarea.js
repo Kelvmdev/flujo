@@ -91,7 +91,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
 
       <div
         ref={panelRef}
-        className="relative z-10 w-full max-w-md rounded-2xl border border-linea bg-superficie p-6"
+        className="relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-linea bg-superficie p-6"
       >
         <h2 id="titulo-editor" className="text-lg font-semibold text-tinta">
           Editar tarea
@@ -129,7 +129,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
             />
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <div className="flex flex-1 flex-col gap-1.5">
               <label htmlFor="ed-prioridad" className="text-sm font-medium text-tinta">
                 Prioridad

@@ -23,12 +23,12 @@ export default function FormularioNuevaTarea({ columnaId }) {
           type="text"
           placeholder="Nueva tarea…"
           aria-label="Título de la nueva tarea"
-          className="min-w-0 flex-1 rounded-lg border border-linea bg-superficie-2 px-3 py-1.5 text-sm text-tinta outline-none transition placeholder:text-tinta-suave focus:border-acento focus:ring-2 focus:ring-acento/40"
+          className="min-w-0 flex-1 rounded-lg border border-linea bg-superficie-2 px-3 py-2.5 text-sm text-tinta outline-none transition placeholder:text-tinta-suave focus:border-acento focus:ring-2 focus:ring-acento/40"
         />
         <button
           type="submit"
           disabled={pendiente}
-          className="shrink-0 rounded-lg bg-acento px-3 py-1.5 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60"
+          className="shrink-0 rounded-lg bg-acento px-3 py-2.5 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60"
         >
           + Agregar
         </button>

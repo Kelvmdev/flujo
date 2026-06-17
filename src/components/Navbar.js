@@ -35,7 +35,7 @@ export default async function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="rounded-lg border border-linea bg-superficie-2 px-3 py-1.5 text-sm font-medium text-tinta transition hover:border-acento/50"
+              className="rounded-lg border border-linea bg-superficie-2 px-3 py-2 text-sm font-medium text-tinta transition hover:border-acento/50"
             >
               Iniciar sesión
             </Link>

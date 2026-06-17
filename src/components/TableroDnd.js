@@ -111,8 +111,9 @@ export default function TableroDnd({ columnas }) {
       collisionDetection={closestCorners}
       onDragEnd={alSoltar}
     >
-      {/* Móvil (320px): scroll horizontal. sm+: 3 columnas en una fila. */}
-      <div className="flex flex-1 gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-3 sm:overflow-visible">
+      {/* Móvil (320px): columnas APILADAS en vertical (la PÁGINA hace scroll abajo).
+          sm+: grid de 3 lado a lado que rellena el alto disponible. */}
+      <div className="flex flex-col gap-4 pb-4 sm:grid sm:flex-1 sm:grid-cols-3">
         {columnasLocal.map((columna) => (
           <Columna key={columna.id} columna={columna} />
         ))}

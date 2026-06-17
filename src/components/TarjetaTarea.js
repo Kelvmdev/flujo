@@ -60,7 +60,7 @@ export default function TarjetaTarea({ tarea }) {
         <button
           type="button"
           aria-label={`Mover tarea: ${tarea.titulo}`}
-          className="mt-0.5 shrink-0 cursor-grab touch-none rounded text-tinta-suave transition hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento"
+          className="-m-1.5 shrink-0 cursor-grab touch-none rounded p-3 text-tinta-suave transition hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento"
           {...attributes}
           {...listeners}
         >

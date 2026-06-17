@@ -19,7 +19,7 @@ export default function Columna({ columna }) {
   const { setNodeRef, isOver } = useDroppable({ id: columna.id });
 
   return (
-    <section className="flex w-72 shrink-0 flex-col rounded-xl border border-linea bg-superficie sm:w-auto">
+    <section className="flex w-full flex-col rounded-xl border border-linea bg-superficie sm:w-auto">
       <header className="flex items-center justify-between gap-2 border-b border-linea px-4 py-3">
         <h2 className="font-medium text-tinta">{columna.titulo}</h2>
         <span className="rounded-full bg-superficie-2 px-2 py-0.5 text-xs text-tinta-suave">
