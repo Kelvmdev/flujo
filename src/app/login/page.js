@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import LoginForm from "@/components/LoginForm";
 import { obtenerUsuario } from "@/lib/auth";
 
-export const metadata = { title: "Iniciar sesión — Flujo" };
+export const metadata = { title: "Iniciar sesión" };
 
 export default async function PaginaLogin() {
   if (await obtenerUsuario()) redirect("/tablero");

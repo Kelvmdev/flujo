@@ -9,10 +9,36 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+// Descripción reutilizada en metadata y Open Graph (DRY).
+const DESCRIPCION =
+  "Gestor de tareas Kanban para organizar tu trabajo y mantenerlo en movimiento.";
+
 export const metadata = {
-  title: "Flujo — Organiza tu trabajo",
-  description:
-    "Gestor de tareas Kanban para organizar tu trabajo y mantenerlo en movimiento.",
+  // Base para volver absolutas las URLs (OG, icono). En local cae a localhost;
+  // en Vercel se define NEXT_PUBLIC_SITE_URL con el dominio real.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
+  // template: cada página pone solo su nombre y se le añade "— Flujo".
+  // default: el título cuando una página no define el suyo (p. ej. la home).
+  title: {
+    template: "%s — Flujo",
+    default: "Flujo — Tu trabajo, en movimiento",
+  },
+  description: DESCRIPCION,
+  openGraph: {
+    title: "Flujo — Tu trabajo, en movimiento",
+    description: DESCRIPCION,
+    siteName: "Flujo",
+    locale: "es_ES",
+    type: "website",
+    // La imagen OG la aporta automáticamente app/opengraph-image.js.
+  },
+};
+
+// themeColor (color del chrome del navegador móvil) va en el export viewport.
+export const viewport = {
+  themeColor: "#0f1722",
 };
 
 export default function RootLayout({ children }) {

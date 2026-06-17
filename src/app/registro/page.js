@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import RegistroForm from "@/components/RegistroForm";
 import { obtenerUsuario } from "@/lib/auth";
 
-export const metadata = { title: "Crear cuenta — Flujo" };
+export const metadata = { title: "Crear cuenta" };
 
 export default async function PaginaRegistro() {
   // Si ya hay sesión, no tiene sentido registrarse: al tablero.

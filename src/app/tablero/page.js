@@ -3,7 +3,12 @@ import { obtenerUsuario } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import TableroDnd from "@/components/TableroDnd";
 
-export const metadata = { title: "Tablero — Flujo" };
+// title usa el template del layout ("Tablero — Flujo").
+// robots.index:false → /tablero es privado, que no lo indexen los buscadores.
+export const metadata = {
+  title: "Tablero",
+  robots: { index: false },
+};
 
 // Ruta protegida: sin sesión, a /login.
 export default async function PaginaTablero() {
