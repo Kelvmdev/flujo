@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 // Inter como fuente variable: Next la auto-aloja (sin pedirla a Google en runtime)
@@ -61,6 +62,8 @@ export default function RootLayout({ children }) {
         <main id="contenido" tabIndex={-1} className="flex flex-1 flex-col">
           {children}
         </main>
+
+        <Footer />
       </body>
     </html>
   );
