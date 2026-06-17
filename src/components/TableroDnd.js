@@ -51,6 +51,10 @@ export default function TableroDnd({ columnas }) {
   // y el server confirma luego con revalidatePath.
   const [columnasLocal, setColumnasLocal] = useState(columnas);
 
+  // true mientras moverTarea está guardando: bloquea iniciar otro arrastre para
+  // que un segundo movimiento no parta de un estado a medio confirmar.
+  const [moviendo, setMoviendo] = useState(false);
+
   // Cuando el server manda datos nuevos (tras revalidar), llega un array con
   // OTRA referencia. Patrón oficial de React: comparar con el valor previo
   // durante el render y resetear la copia (sin useEffect → sin renders en cascada).
@@ -126,15 +130,19 @@ export default function TableroDnd({ columnas }) {
     // 2) Persiste: la lista final de ids de la columna destino.
     const destinoFinal = nuevas.find((c) => c.id === destino.id);
     const ordenIds = destinoFinal.tareas.map((t) => t.id);
-    moverTarea({ columnaDestinoId: destino.id, ordenIds }).then((res) => {
-      // Si el server falló, revierte a lo que había.
-      if (res?.error) setColumnasLocal(previo);
-    });
+    setMoviendo(true);
+    moverTarea({ columnaDestinoId: destino.id, ordenIds })
+      .then((res) => {
+        // Si el server falló, revierte a lo que había.
+        if (res?.error) setColumnasLocal(previo);
+      })
+      .catch(() => setColumnasLocal(previo)) // error de red: también revierte
+      .finally(() => setMoviendo(false));
   }
 
   return (
     <DndContext
-      sensors={sensores}
+      sensors={moviendo ? [] : sensores}
       collisionDetection={closestCorners}
       onDragEnd={alSoltar}
       accessibility={{
