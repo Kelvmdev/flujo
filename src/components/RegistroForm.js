@@ -5,7 +5,7 @@ import Link from "next/link";
 import { registrar } from "@/lib/acciones-auth";
 import Campo from "@/components/Campo";
 import PasswordCampo from "@/components/PasswordCampo";
-import { FOCO } from "@/lib/estilos";
+import { FOCO, PRESION } from "@/lib/estilos";
 
 export default function RegistroForm() {
   // useActionState conecta el form con la Server Action: `estado` recibe lo que
@@ -67,7 +67,7 @@ export default function RegistroForm() {
       <button
         type="submit"
         disabled={pendiente}
-        className={`rounded-lg bg-acento px-4 py-2.5 font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO}`}
+        className={`rounded-lg bg-acento px-4 py-2.5 font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO} ${PRESION}`}
       >
         {pendiente ? "Creando…" : "Crear cuenta"}
       </button>

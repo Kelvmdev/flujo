@@ -5,7 +5,7 @@ import Link from "next/link";
 import { iniciarSesion } from "@/lib/acciones-auth";
 import Campo from "@/components/Campo";
 import PasswordCampo from "@/components/PasswordCampo";
-import { FOCO } from "@/lib/estilos";
+import { FOCO, PRESION } from "@/lib/estilos";
 
 export default function LoginForm() {
   const [estado, accion, pendiente] = useActionState(iniciarSesion, undefined);
@@ -51,7 +51,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={pendiente}
-        className={`rounded-lg bg-acento px-4 py-2.5 font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO}`}
+        className={`rounded-lg bg-acento px-4 py-2.5 font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO} ${PRESION}`}
       >
         {pendiente ? "Entrando…" : "Entrar"}
       </button>

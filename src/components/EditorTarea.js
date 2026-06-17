@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { editarTarea, borrarTarea } from "@/lib/acciones-tareas";
-import { FOCO } from "@/lib/estilos";
+import { FOCO, PRESION } from "@/lib/estilos";
 
 // Estilo compartido de los campos del editor (DRY).
 const CLASE_CAMPO =
@@ -172,7 +172,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
             <button
               type="button"
               onClick={() => setConfirmando(true)}
-              className={`rounded-lg border border-peligro/40 px-3 py-2 text-sm font-medium text-peligro-claro transition hover:bg-peligro/10 ${FOCO}`}
+              className={`rounded-lg border border-peligro/40 px-3 py-2 text-sm font-medium text-peligro-claro transition hover:bg-peligro/10 ${FOCO} ${PRESION}`}
             >
               Borrar
             </button>
@@ -180,14 +180,14 @@ export default function EditorTarea({ tarea, alCerrar }) {
               <button
                 type="button"
                 onClick={alCerrar}
-                className={`rounded-lg border border-linea px-3 py-2 text-sm font-medium text-tinta transition hover:bg-superficie-2 ${FOCO}`}
+                className={`rounded-lg border border-linea px-3 py-2 text-sm font-medium text-tinta transition hover:bg-superficie-2 ${FOCO} ${PRESION}`}
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={editando}
-                className={`rounded-lg bg-acento px-4 py-2 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO}`}
+                className={`rounded-lg bg-acento px-4 py-2 text-sm font-medium text-fondo transition hover:opacity-90 disabled:opacity-60 ${FOCO} ${PRESION}`}
               >
                 {editando ? "Guardando…" : "Guardar"}
               </button>
@@ -210,7 +210,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
               <button
                 type="button"
                 onClick={() => setConfirmando(false)}
-                className={`rounded-lg border border-linea px-3 py-1.5 text-sm text-tinta transition hover:bg-superficie-2 ${FOCO}`}
+                className={`rounded-lg border border-linea px-3 py-1.5 text-sm text-tinta transition hover:bg-superficie-2 ${FOCO} ${PRESION}`}
               >
                 Cancelar
               </button>
@@ -219,7 +219,7 @@ export default function EditorTarea({ tarea, alCerrar }) {
                 <button
                   type="submit"
                   disabled={borrando}
-                  className={`rounded-lg bg-peligro px-3 py-1.5 text-sm font-medium text-tinta transition hover:opacity-90 disabled:opacity-60 ${FOCO}`}
+                  className={`rounded-lg bg-peligro px-3 py-1.5 text-sm font-medium text-tinta transition hover:opacity-90 disabled:opacity-60 ${FOCO} ${PRESION}`}
                 >
                   {borrando ? "Borrando…" : "Sí, borrar"}
                 </button>

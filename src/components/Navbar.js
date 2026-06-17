@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { obtenerUsuario } from "@/lib/auth";
 import MenuUsuario from "@/components/MenuUsuario";
-import { FOCO } from "@/lib/estilos";
+import { FOCO, PRESION } from "@/lib/estilos";
 
 // Barra superior global de Flujo.
 // Izquierda: logo + nombre + tagline. Derecha: menú de usuario (P4) o "Iniciar sesión".
@@ -36,7 +36,7 @@ export default async function Navbar() {
           ) : (
             <Link
               href="/login"
-              className={`rounded-lg border border-linea bg-superficie-2 px-3 py-2 text-sm font-medium text-tinta transition hover:border-acento/50 ${FOCO}`}
+              className={`rounded-lg border border-linea bg-superficie-2 px-3 py-2 text-sm font-medium text-tinta transition hover:border-acento/50 ${FOCO} ${PRESION}`}
             >
               Iniciar sesión
             </Link>

@@ -34,3 +34,17 @@ body {
   color: var(--color-tinta);
   font-family: var(--font-inter), system-ui, sans-serif;
 }
+
+/* Respeta "reducir movimiento": casi anula transiciones y animaciones para quien
+   lo tenga activado. NO rompe el drag (la tarjeta salta a su sitio sin el glide).
+   El "!important" gana incluso a los estilos inline que pone @dnd-kit. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
